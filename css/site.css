@@ -241,3 +241,32 @@ a.card:hover { border-color: var(--navy); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 [id] { scroll-margin-top: 80px; }
+
+
+/* Stats band with three items */
+.stats-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* Video (click to play) */
+.media-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 32px; margin-top: 20px; align-items: start; }
+.video-frame { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
+.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: #000; cursor: pointer; }
+.video img { width: 100%; height: 100%; object-fit: cover; opacity: .9; }
+.video-play { position: absolute; left: 50%; top: 50%; width: 68px; height: 48px; transform: translate(-50%, -50%); background: var(--navy); border-radius: 10px; }
+.video-play::after { content: ""; position: absolute; left: 27px; top: 14px; border-style: solid; border-width: 10px 0 10px 17px; border-color: transparent transparent transparent #ffffff; }
+.video:hover .video-play, .video:focus-visible .video-play { background: var(--navy-ink); }
+.video-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.prose figure { gap: 8px; }
+
+/* Conversations */
+.convos { background: #ffffff; border: 1px solid var(--line-light); padding: 28px; display: flex; flex-direction: column; gap: 16px; }
+.convos ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px; }
+.convos li { display: flex; flex-direction: column; gap: 4px; font-size: 15px; color: var(--muted); }
+.convos a { font-size: 17px; font-weight: 600; text-decoration: none; }
+.convos a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 760px) {
+.stats-3 { grid-template-columns: minmax(0, 1fr); }
+.media-grid, .video-pair { grid-template-columns: minmax(0, 1fr); }
+.convos { padding: 20px; }
+}
